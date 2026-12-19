@@ -1,0 +1,25 @@
+# Terraform state, provider downloads, plans and backups
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/*.tfplan
+**/crash.log
+**/crash.*.log
+
+# Never commit credentials or inventory from a live machine
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*authorized_key.json
+**/inventory.ini
+**/host_vars/
+**/group_vars/
+
+# Local artifacts
+.DS_Store
+*.retry
+.ansible/
+__pycache__/

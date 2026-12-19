@@ -1,0 +1,33 @@
+# Managed by Ansible: /etc/apache2/sites-available/nextcloud.conf
+<VirtualHost *:80>
+    ServerName {{ nextcloud_domain }}
+    ServerAlias {{ ansible_host | default(inventory_hostname) }}
+    DocumentRoot /var/www/nextcloud
+
+    <Directory /var/www/nextcloud/>
+        Require all granted
+        AllowOverride All
+        Options FollowSymLinks
+        DirectoryIndex index.php index.html
+        <IfModule mod_dav.c>
+            Dav off
+        </IfModule>
+    </Directory>
+
+    # Ubuntu 24.04: libapache2-mod-php8.3 / mod_php
+    <FilesMatch "\.php$">
+        SetHandler application/x-httpd-php
+    </FilesMatch>
+
+    Alias /.well-known /var/www/nextcloud/.well-known
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+        RewriteRule ^/\.well-known/carddav$ /remote.php/dav/ [R=301,L]
+        RewriteRule ^/\.well-known/caldav$ /remote.php/dav/ [R=301,L]
+        RewriteRule ^/\.well-known/webfinger$ /index.php/.well-known/webfinger [R=301,L]
+        RewriteRule ^/\.well-known/nodeinfo$ /index.php/.well-known/nodeinfo [R=301,L]
+    </IfModule>
+
+    ErrorLog ${APACHE_LOG_DIR}/nextcloud-error.log
+    CustomLog ${APACHE_LOG_DIR}/nextcloud-access.log combined
+</VirtualHost>
