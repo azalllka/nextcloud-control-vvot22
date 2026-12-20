@@ -35,7 +35,7 @@
 └── README.md
 ```
 
-## 0. Требования на Mac (контроллере)
+## 0. Требования
 
 Установлены `yc`, `terraform`, `ansible` (Ansible запускается на Mac; Ubuntu — только целевой хост). Проверьте:
 
@@ -157,20 +157,3 @@ yc dns zone list-records vvot22-zone
 ```
 
 Убедитесь, что запись `files.vvot22.itiscl.ru.` удалена, а исходная зона `vvot22-zone` сохранена. **Не удаляйте** вручную DNS-зону или ресурсы предыдущей лабораторной. Не удаляйте `terraform.tfstate` **до** завершения `terraform destroy`.
-
-## 5. Как сдать
-
-1. Опубликовать **этот проект** в **одном публичном Git-репозитории**. Не включать `inventory.ini`, `terraform.tfstate*`, `.terraform/`, пароли и ключи.
-2. Записать скринкаст **до 15 минут** с голосом: `terraform apply` → `terraform output` → Ansible → повторные проверки → `dig`/браузер → структура Nextcloud/Apache/БД → `terraform destroy`.
-3. Загрузить запись на Яндекс Диск, создать публичную ссылку.
-4. Отправить две ссылки (Git-репозиторий и скринкаст) через форму **до 20 декабря 2026, 23:59:59 MSK**.
-
-## Источники
-
-- [Yandex Cloud: DNS data source](https://yandex.cloud/en/docs/terraform/data-sources/dns_zone)
-- [Yandex Cloud: DNS recordset](https://yandex.cloud/en/docs/terraform/resources/dns_recordset)
-- [Nextcloud: installation on Linux](https://docs.nextcloud.com/server/30/admin_manual/installation/source_installation.html)
-- [Nextcloud: command-line installation](https://docs.nextcloud.com/server/30/admin_manual/installation/command_line_installation.html)
-- [Nextcloud 30 archive](https://download.nextcloud.com/server/releases/nextcloud-30.0.17.tar.bz2)
-- [Ansible PostgreSQL DB module](https://docs.ansible.com/projects/ansible/latest/collections/community/postgresql/postgresql_db_module.html)
-- [Ansible PostgreSQL user module](https://docs.ansible.com/projects/ansible/latest/collections/community/postgresql/postgresql_user_module.html)
